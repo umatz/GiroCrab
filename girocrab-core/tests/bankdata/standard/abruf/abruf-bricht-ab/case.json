@@ -1,0 +1,141 @@
+{
+  "connector": "fints",
+  "description": "Standardfall aus dem Katalog in #3042, frei erfundene Daten: Der zweite Abruf bricht mittendrin ab. Vom Girokonto kommen der Saldo und nur ein Teil der neuen Umsätze, vom Sparkonto kommt nichts (balances_unknown). Der dritte Abruf ist wieder vollständig. Erwartet: Nach dem Abbruch ist alles Gespeicherte noch da, die gelieferte Buchung kommt dazu, und der Saldo des Sparkontos bleibt stehen statt 0 zu werden. Der dritte Abruf ergänzt die fehlenden Buchungen, keine ist doppelt. Nicht geprüft: wie weit der nächste Abruf zurückreicht, das legt der Konnektor fest.",
+  "fetches": [
+    {
+      "accounts": [
+        {
+          "external_ref": "giro",
+          "name": "Girokonto",
+          "iban": "DE90999999990000004711",
+          "currency": "EUR",
+          "kind": "checking",
+          "balance_cents": 90000,
+          "balance_date": "2026-03-02"
+        },
+        {
+          "external_ref": "sparen",
+          "name": "Sparkonto",
+          "iban": "DE63999999990000004712",
+          "currency": "EUR",
+          "kind": "savings",
+          "balance_cents": 210000,
+          "balance_date": "2026-03-02"
+        }
+      ],
+      "transactions": [
+        {
+          "account_ref": "sparen",
+          "external_id": "camt:sparen-1",
+          "booking_date": "2026-03-02",
+          "value_date": "2026-03-02",
+          "amount_cents": 10000,
+          "currency": "EUR",
+          "counterparty": "Alex Beispiel",
+          "purpose": "Rücklage"
+        }
+      ]
+    },
+    {
+      "accounts": [
+        {
+          "external_ref": "giro",
+          "name": "Girokonto",
+          "iban": "DE90999999990000004711",
+          "currency": "EUR",
+          "kind": "checking",
+          "balance_cents": 85450,
+          "balance_date": "2026-03-11"
+        },
+        {
+          "external_ref": "sparen",
+          "name": "Sparkonto",
+          "iban": "DE63999999990000004712",
+          "currency": "EUR",
+          "kind": "savings",
+          "balance_cents": 0,
+          "balance_date": ""
+        }
+      ],
+      "balances_unknown": [
+        "sparen"
+      ],
+      "transactions": [
+        {
+          "account_ref": "giro",
+          "external_id": "camt:giro-2",
+          "booking_date": "2026-03-09",
+          "value_date": "2026-03-09",
+          "amount_cents": -1850,
+          "currency": "EUR",
+          "counterparty": "Beispiel Werkstatt",
+          "purpose": "Rechnung 4712"
+        }
+      ]
+    },
+    {
+      "accounts": [
+        {
+          "external_ref": "giro",
+          "name": "Girokonto",
+          "iban": "DE90999999990000004711",
+          "currency": "EUR",
+          "kind": "checking",
+          "balance_cents": 85450,
+          "balance_date": "2026-03-12"
+        },
+        {
+          "external_ref": "sparen",
+          "name": "Sparkonto",
+          "iban": "DE63999999990000004712",
+          "currency": "EUR",
+          "kind": "savings",
+          "balance_cents": 215000,
+          "balance_date": "2026-03-12"
+        }
+      ],
+      "transactions": [
+        {
+          "account_ref": "giro",
+          "external_id": "camt:giro-2",
+          "booking_date": "2026-03-09",
+          "value_date": "2026-03-09",
+          "amount_cents": -1850,
+          "currency": "EUR",
+          "counterparty": "Beispiel Werkstatt",
+          "purpose": "Rechnung 4712"
+        },
+        {
+          "account_ref": "giro",
+          "external_id": "camt:giro-3",
+          "booking_date": "2026-03-11",
+          "value_date": "2026-03-11",
+          "amount_cents": -2700,
+          "currency": "EUR",
+          "counterparty": "Jona Muster",
+          "purpose": "Anteil Geschenk"
+        },
+        {
+          "account_ref": "sparen",
+          "external_id": "camt:sparen-1",
+          "booking_date": "2026-03-02",
+          "value_date": "2026-03-02",
+          "amount_cents": 10000,
+          "currency": "EUR",
+          "counterparty": "Alex Beispiel",
+          "purpose": "Rücklage"
+        },
+        {
+          "account_ref": "sparen",
+          "external_id": "camt:sparen-2",
+          "booking_date": "2026-03-10",
+          "value_date": "2026-03-10",
+          "amount_cents": 5000,
+          "currency": "EUR",
+          "counterparty": "Alex Beispiel",
+          "purpose": "Rücklage März"
+        }
+      ]
+    }
+  ]
+}
