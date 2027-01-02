@@ -1,0 +1,73 @@
+{
+  "connector": "fints",
+  "description": "Standardfall aus dem Katalog in #3042, frei erfundene Daten: Die Bank nennt ein Konto im zweiten Abruf anders („Girokonto Plus“ statt „Girokonto“), die Kennung bleibt gleich. Erwartet: Es bleibt ein Konto mit allen Buchungen, die schon gespeicherte kommt nicht doppelt. Der Name aus dem ersten Abruf bleibt stehen (heutiges Verhalten: Ein Abruf überschreibt den gespeicherten Namen nicht, er kann vom Nutzer stammen).",
+  "fetches": [
+    {
+      "accounts": [
+        {
+          "external_ref": "giro",
+          "name": "Girokonto",
+          "owner": "Alex Beispiel",
+          "iban": "DE90999999990000004711",
+          "account_number": "4711",
+          "currency": "EUR",
+          "kind": "checking",
+          "balance_cents": 90000,
+          "balance_date": "2026-03-02"
+        }
+      ],
+      "transactions": [
+        {
+          "account_ref": "giro",
+          "external_id": "camt:giro-1",
+          "booking_date": "2026-03-02",
+          "value_date": "2026-03-02",
+          "amount_cents": -4200,
+          "currency": "EUR",
+          "counterparty": "Kim Muster",
+          "purpose": "Anteil Konzertkarten",
+          "booking_text": "Überweisung"
+        }
+      ]
+    },
+    {
+      "accounts": [
+        {
+          "external_ref": "giro",
+          "name": "Girokonto Plus",
+          "owner": "Alex Beispiel",
+          "iban": "DE90999999990000004711",
+          "account_number": "4711",
+          "currency": "EUR",
+          "kind": "checking",
+          "balance_cents": 88150,
+          "balance_date": "2026-03-16"
+        }
+      ],
+      "transactions": [
+        {
+          "account_ref": "giro",
+          "external_id": "camt:giro-1",
+          "booking_date": "2026-03-02",
+          "value_date": "2026-03-02",
+          "amount_cents": -4200,
+          "currency": "EUR",
+          "counterparty": "Kim Muster",
+          "purpose": "Anteil Konzertkarten",
+          "booking_text": "Überweisung"
+        },
+        {
+          "account_ref": "giro",
+          "external_id": "camt:giro-2",
+          "booking_date": "2026-03-16",
+          "value_date": "2026-03-16",
+          "amount_cents": -1850,
+          "currency": "EUR",
+          "counterparty": "Beispiel Werkstatt",
+          "purpose": "Rechnung 4712",
+          "booking_text": "Überweisung"
+        }
+      ]
+    }
+  ]
+}
