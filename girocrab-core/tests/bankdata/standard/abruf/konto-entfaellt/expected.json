@@ -1,0 +1,143 @@
+{
+  "after_fetch": [
+    {
+      "accounts": [
+        {
+          "name": "Girokonto",
+          "kind": "checking",
+          "balance_cents": 90000
+        },
+        {
+          "name": "Sparkonto",
+          "kind": "savings",
+          "balance_cents": 210000
+        }
+      ],
+      "bookings": [
+        {
+          "account": "Sparkonto",
+          "external_id": "eb:sparen-1",
+          "booking_date": "2026-03-02",
+          "value_date": "2026-03-02",
+          "amount_cents": 10000,
+          "counterparty": "Alex Beispiel",
+          "purpose": "Rücklage",
+          "purpose_code": "",
+          "category": "",
+          "flow": "Income",
+          "transfer_reason": "",
+          "is_salary": false,
+          "is_pending": false
+        }
+      ]
+    },
+    {
+      "accounts": [
+        {
+          "name": "Girokonto",
+          "kind": "checking",
+          "balance_cents": 88150
+        },
+        {
+          "name": "Sparkonto",
+          "kind": "savings",
+          "balance_cents": 210000,
+          "access_revoked": true
+        }
+      ],
+      "bookings": [
+        {
+          "account": "Girokonto",
+          "external_id": "eb:giro-2",
+          "booking_date": "2026-03-16",
+          "value_date": "2026-03-16",
+          "amount_cents": -1850,
+          "counterparty": "Beispiel Werkstatt",
+          "purpose": "Rechnung 4712",
+          "purpose_code": "",
+          "category": "",
+          "flow": "Consumption",
+          "transfer_reason": "",
+          "is_salary": false,
+          "is_pending": false
+        },
+        {
+          "account": "Sparkonto",
+          "external_id": "eb:sparen-1",
+          "booking_date": "2026-03-02",
+          "value_date": "2026-03-02",
+          "amount_cents": 10000,
+          "counterparty": "Alex Beispiel",
+          "purpose": "Rücklage",
+          "purpose_code": "",
+          "category": "",
+          "flow": "Income",
+          "transfer_reason": "",
+          "is_salary": false,
+          "is_pending": false
+        }
+      ]
+    },
+    {
+      "accounts": [
+        {
+          "name": "Girokonto",
+          "kind": "checking",
+          "balance_cents": 88150
+        },
+        {
+          "name": "Sparkonto",
+          "kind": "savings",
+          "balance_cents": 215000
+        }
+      ],
+      "bookings": [
+        {
+          "account": "Girokonto",
+          "external_id": "eb:giro-2",
+          "booking_date": "2026-03-16",
+          "value_date": "2026-03-16",
+          "amount_cents": -1850,
+          "counterparty": "Beispiel Werkstatt",
+          "purpose": "Rechnung 4712",
+          "purpose_code": "",
+          "category": "",
+          "flow": "Consumption",
+          "transfer_reason": "",
+          "is_salary": false,
+          "is_pending": false
+        },
+        {
+          "account": "Sparkonto",
+          "external_id": "eb:sparen-1",
+          "booking_date": "2026-03-02",
+          "value_date": "2026-03-02",
+          "amount_cents": 10000,
+          "counterparty": "Alex Beispiel",
+          "purpose": "Rücklage",
+          "purpose_code": "",
+          "category": "",
+          "flow": "Income",
+          "transfer_reason": "",
+          "is_salary": false,
+          "is_pending": false
+        },
+        {
+          "account": "Sparkonto",
+          "external_id": "eb:sparen-2",
+          "booking_date": "2026-04-01",
+          "value_date": "2026-04-01",
+          "amount_cents": 5000,
+          "counterparty": "Alex Beispiel",
+          "purpose": "Rücklage April",
+          "purpose_code": "",
+          "category": "",
+          "flow": "Income",
+          "transfer_reason": "",
+          "is_salary": false,
+          "is_pending": false
+        }
+      ]
+    }
+  ]
+}

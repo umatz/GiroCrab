@@ -36,8 +36,7 @@ the default. Unknown fields are rejected. Amounts are cents with a sign
   - `accounts` and `transactions`.
   - `accounts_complete`: the list holds every account the bank grants access to;
     the login's other accounts are marked as revoked, but only if `accounts` is
-    not empty. `expected.json` has no field for the revoked state, so a case
-    cannot check it yet.
+    not empty. `expected.json` shows such an account with `access_revoked`.
   - `mt940_accounts`: accounts (by `external_ref`) whose bookings came via MT940
     instead of camt in this fetch.
   - `balances_unknown`: accounts whose balance could not be read; the stored

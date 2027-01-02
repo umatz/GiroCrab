@@ -1,0 +1,112 @@
+{
+  "connector": "enablebanking",
+  "description": "Standardfall aus dem Katalog in #3042, frei erfundene Daten: Ein Konto fehlt im zweiten Abruf, z. B. weil die erneuerte PSD2-Zustimmung es nicht mehr enthält. Im dritten Abruf ist es wieder dabei. Konnektor ist enablebanking, weil er die vollständige Kontenliste meldet (accounts_complete), FinTS tut das nicht. Erwartet: Das Sparkonto bleibt mit Saldo und Buchung erhalten und ist nur als entzogen markiert (access_revoked), das Girokonto läuft weiter. Danach ist die Markierung weg, es gibt weiter nur ein Sparkonto und keine Buchung doppelt.",
+  "fetches": [
+    {
+      "accounts": [
+        {
+          "external_ref": "giro",
+          "name": "Girokonto",
+          "iban": "DE90999999990000004711",
+          "currency": "EUR",
+          "kind": "checking",
+          "balance_cents": 90000,
+          "balance_date": "2026-03-02"
+        },
+        {
+          "external_ref": "sparen",
+          "name": "Sparkonto",
+          "iban": "DE63999999990000004712",
+          "currency": "EUR",
+          "kind": "savings",
+          "balance_cents": 210000,
+          "balance_date": "2026-03-02"
+        }
+      ],
+      "accounts_complete": true,
+      "transactions": [
+        {
+          "account_ref": "sparen",
+          "external_id": "eb:sparen-1",
+          "booking_date": "2026-03-02",
+          "value_date": "2026-03-02",
+          "amount_cents": 10000,
+          "currency": "EUR",
+          "counterparty": "Alex Beispiel",
+          "purpose": "Rücklage"
+        }
+      ]
+    },
+    {
+      "accounts": [
+        {
+          "external_ref": "giro",
+          "name": "Girokonto",
+          "iban": "DE90999999990000004711",
+          "currency": "EUR",
+          "kind": "checking",
+          "balance_cents": 88150,
+          "balance_date": "2026-03-16"
+        }
+      ],
+      "accounts_complete": true,
+      "transactions": [
+        {
+          "account_ref": "giro",
+          "external_id": "eb:giro-2",
+          "booking_date": "2026-03-16",
+          "value_date": "2026-03-16",
+          "amount_cents": -1850,
+          "currency": "EUR",
+          "counterparty": "Beispiel Werkstatt",
+          "purpose": "Rechnung 4712"
+        }
+      ]
+    },
+    {
+      "accounts": [
+        {
+          "external_ref": "giro",
+          "name": "Girokonto",
+          "iban": "DE90999999990000004711",
+          "currency": "EUR",
+          "kind": "checking",
+          "balance_cents": 88150,
+          "balance_date": "2026-04-01"
+        },
+        {
+          "external_ref": "sparen",
+          "name": "Sparkonto",
+          "iban": "DE63999999990000004712",
+          "currency": "EUR",
+          "kind": "savings",
+          "balance_cents": 215000,
+          "balance_date": "2026-04-01"
+        }
+      ],
+      "accounts_complete": true,
+      "transactions": [
+        {
+          "account_ref": "sparen",
+          "external_id": "eb:sparen-1",
+          "booking_date": "2026-03-02",
+          "value_date": "2026-03-02",
+          "amount_cents": 10000,
+          "currency": "EUR",
+          "counterparty": "Alex Beispiel",
+          "purpose": "Rücklage"
+        },
+        {
+          "account_ref": "sparen",
+          "external_id": "eb:sparen-2",
+          "booking_date": "2026-04-01",
+          "value_date": "2026-04-01",
+          "amount_cents": 5000,
+          "currency": "EUR",
+          "counterparty": "Alex Beispiel",
+          "purpose": "Rücklage April"
+        }
+      ]
+    }
+  ]
+}

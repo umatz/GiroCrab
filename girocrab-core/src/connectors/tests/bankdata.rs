@@ -186,6 +186,9 @@ struct ExpectedAccount {
     name: String,
     kind: String,
     balance_cents: i64,
+    /// The bank no longer grants access; shown only when set.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    access_revoked: bool,
 }
 
 #[derive(Serialize, Deserialize, PartialEq, Debug)]
@@ -314,6 +317,7 @@ fn state(v: &Vault) -> State {
             name: a.name,
             kind: a.kind.as_str().into(),
             balance_cents: a.balance_cents,
+            access_revoked: a.access_revoked,
         })
         .collect();
     accounts.sort_by(|a, b| a.name.cmp(&b.name));
